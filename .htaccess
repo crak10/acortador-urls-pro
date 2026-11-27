@@ -1,0 +1,35 @@
+# =========================================================
+#  Configuración de URLs Amigables (Apache)
+# =========================================================
+
+# Activar el motor de reescritura de URLs
+RewriteEngine On
+
+# ---------------------------------------------------------
+# IMPORTANTE: Define tu carpeta base.
+# Como estás en XAMPP dentro de la carpeta "acortador", 
+# la base es /acortador/
+# (Si lo subes a un dominio real, esto debería ser solo "/")
+# ---------------------------------------------------------
+RewriteBase /acortador/
+
+# ---------------------------------------------------------
+# Regla de Redirección
+# Captura cualquier URL que empiece con /r/ seguido de letras o números
+# y lo redirige internamente a redireccion.php?c=CODIGO
+# ---------------------------------------------------------
+
+# Si el archivo o directorio físico no existe...
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# ...entonces aplica esta regla:
+# ^r/([a-zA-Z0-9]+)$  -> Significa: "r/barra" seguido de texto alfanumérico
+# redireccion.php?c=$1 -> El $1 toma el texto capturado y lo pasa como parámetro c
+RewriteRule ^r/([a-zA-Z0-9]+)$ redireccion.php?c=$1 [L,QSA]
+
+# Bloquear el acceso directo a archivos sensibles (opcional)
+<Files "config.php">
+    Order Allow,Deny
+    Deny from all
+</Files>

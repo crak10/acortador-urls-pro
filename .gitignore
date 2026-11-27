@@ -1,0 +1,6 @@
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Archivos de configuración locales (si en un futuro usas .env)
+.env
